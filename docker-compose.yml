@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  botanic:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: botanic-bot
+    restart: always
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - botanic-network
+
+networks:
+  botanic-network:
+    driver: bridge
+
+volumes:
+  botanic-data:
+    driver: local
